@@ -1,6 +1,8 @@
 (function () {
   "use strict";
 
+  document.documentElement.classList.add("js");
+
   var EMAIL = "founder@yunfeigroup.xyz";
   var CATEGORIES = {
     ai: "AI Workflows & Agent Automation",
@@ -159,24 +161,31 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var reveals = document.querySelectorAll(".reveal");
 
+  function markVisible(el) {
+    el.classList.add("is-visible");
+  }
+
   if (reduceMotion || !("IntersectionObserver" in window)) {
-    reveals.forEach(function (el) {
-      el.classList.add("is-visible");
-    });
+    reveals.forEach(markVisible);
   } else {
     var observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
+            markVisible(entry.target);
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.14, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -4% 0px" }
     );
     reveals.forEach(function (el) {
-      observer.observe(el);
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+        markVisible(el);
+      } else {
+        observer.observe(el);
+      }
     });
   }
 })();
