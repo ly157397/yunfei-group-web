@@ -25,6 +25,12 @@
 
 html { scroll-behavior: smooth; }
 
+section[id],
+#main,
+#top {
+  scroll-margin-top: 84px;
+}
+
 body {
   margin: 0;
   color: var(--text);
@@ -102,6 +108,7 @@ code, pre { font-family: var(--mono); }
   font-size: 0.94rem;
 }
 .nav-links a:hover { color: var(--text); text-decoration: none; }
+.nav-cta { margin-left: 4px; flex: none; }
 
 .btn {
   display: inline-flex;
@@ -117,6 +124,11 @@ code, pre { font-family: var(--mono); }
   transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 .btn:hover { text-decoration: none; transform: translateY(-1px); }
+.btn:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
 .btn-sm { padding: 8px 13px; font-size: 0.88rem; }
 .btn-primary {
   background: var(--accent);
@@ -270,6 +282,12 @@ h3 { font-size: 1.15rem; font-weight: 640; }
   border-radius: var(--radius);
   padding: 24px;
   min-height: 100%;
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+.card:hover {
+  border-color: rgba(125, 211, 199, 0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
 }
 .card-index {
   margin: 0 0 18px;
@@ -307,7 +325,13 @@ h3 { font-size: 1.15rem; font-weight: 640; }
   border: 1px solid var(--line);
   border-radius: 20px;
   padding: 28px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
+.showcase:hover {
+  border-color: rgba(125, 211, 199, 0.32);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.22);
+}
+.showcase-copy .btn { margin-top: 4px; }
 
 .showcase-title {
   display: flex;
@@ -365,6 +389,11 @@ h3 { font-size: 1.15rem; font-weight: 640; }
   border-radius: 14px;
   padding: 18px 16px;
   background: rgba(20, 28, 39, 0.7);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.flow li:hover {
+  border-color: rgba(143, 180, 255, 0.38);
+  transform: translateY(-2px);
 }
 .flow-k {
   display: block;
@@ -412,6 +441,11 @@ h3 { font-size: 1.15rem; font-weight: 640; }
   border-radius: var(--radius);
   padding: 24px;
   background: var(--bg-card);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.contact-card:hover {
+  border-color: rgba(125, 211, 199, 0.42);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
 }
 .contact-label {
   margin: 0 0 4px;
@@ -429,7 +463,8 @@ h3 { font-size: 1.15rem; font-weight: 640; }
   margin-bottom: 18px;
   color: var(--text);
 }
-.contact-card a:last-child { color: var(--accent); }
+.contact-mail:hover { color: var(--accent); text-decoration: none; }
+.contact-card .btn { margin-top: 2px; }
 
 .site-footer {
   border-top: 1px solid var(--line);
@@ -465,17 +500,29 @@ h3 { font-size: 1.15rem; font-weight: 640; }
     order: 3;
     width: 100%;
     margin-left: 0;
-    gap: 14px;
+    gap: 16px;
     overflow-x: auto;
+    padding-bottom: 2px;
   }
   .nav .btn { margin-left: auto; }
+  .cta-row .btn { flex: 1 1 180px; }
   .flow { grid-template-columns: 1fr; }
   .facts { grid-template-columns: 1fr; }
   .section { padding: 64px 0; }
   .showcase { padding: 18px; }
+  .hero { padding-bottom: 52px; }
+  h1 { font-size: clamp(2rem, 9vw, 2.6rem); }
+  section[id], #main, #top { scroll-margin-top: 108px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn { transition: none; }
+  .btn,
+  .card,
+  .flow li,
+  .showcase,
+  .contact-card { transition: none; }
+  .btn:hover,
+  .card:hover,
+  .flow li:hover { transform: none; }
 }
