@@ -3,229 +3,575 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yunfei Group — Autonomous Quantitative Systems &amp; AI Execution Agents</title>
-  <meta name="description" content="Yunfei Group builds maker-first execution engines, deterministic risk guards, and autonomous agent workflows for digital asset markets. Flagship open-source release: rise-maker-agent.">
-  <meta name="theme-color" content="#0b0f14">
+  <title>Yunfei Group — AI Workflows, Product Engineering &amp; Fintech Tooling</title>
+  <meta name="description" content="Yunfei Group is a licensed technology and engineering company. We design AI agent workflows, custom web products, and quantitative tooling, delivered in 3–14 day sprints with formal contracting.">
+  <meta name="theme-color" content="#070b10">
   <link rel="canonical" href="https://yunfeigroup.xyz/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yunfei Group">
-  <meta property="og:title" content="Yunfei Group — Autonomous Quantitative Systems &amp; AI Execution Agents">
-  <meta property="og:description" content="Maker-first execution engines, deterministic risk guards, and autonomous agent workflows for digital asset markets.">
+  <meta property="og:title" content="Yunfei Group — AI Workflows, Product Engineering &amp; Fintech Tooling">
+  <meta property="og:description" content="Licensed technology and engineering delivery: AI agents, custom web products, quantitative tooling, and 3–14 day sprints.">
   <meta property="og:url" content="https://yunfeigroup.xyz/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Yunfei Group — Autonomous Quantitative Systems &amp; AI Execution Agents">
-  <meta name="twitter:description" content="Maker-first execution engines, deterministic risk guards, and autonomous agent workflows for digital asset markets.">
+  <meta name="twitter:title" content="Yunfei Group — AI Workflows, Product Engineering &amp; Fintech Tooling">
+  <meta name="twitter:description" content="Licensed technology and engineering delivery: AI agents, custom web products, quantitative tooling, and 3–14 day sprints.">
 
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="wrap nav">
       <a class="brand" href="#top" aria-label="Yunfei Group home">
-        <img src="favicon.svg" width="28" height="28" alt="">
+        <img src="favicon.svg" width="32" height="32" alt="">
         <span>Yunfei Group</span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#systems">Systems</a>
-        <a href="#open-source">Open Source</a>
-        <a href="#architecture">Architecture</a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" id="nav-toggle">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Primary">
+        <a href="#engines">Engines</a>
+        <a href="#modules">Modules</a>
+        <a href="#services">Services</a>
+        <a href="#labs">Yunfei Labs</a>
         <a href="#contact">Contact</a>
-        <a href="https://yunfeilabs.com">Yunfei Labs ↗</a>
+        <a class="btn btn-primary btn-sm nav-cta" href="#contact">Start a Project</a>
       </nav>
-      <a class="btn btn-ghost btn-sm nav-cta" href="mailto:founder@yunfeigroup.xyz">Email us</a>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" id="top">
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Yunfei Group · Engineering</p>
-          <h1>Autonomous Execution Systems &amp; AI-Native Quantitative Infrastructure</h1>
-          <p class="lede">We design maker-first execution engines, deterministic risk guards, and autonomous agent workflows for digital asset markets — built to be inspected, tested, and run offline before anything touches a live venue.</p>
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Licensed technology &amp; engineering</p>
+          <h1>Ship AI workflows, products, and tooling with a contracted engineering partner.</h1>
+          <p class="lede">Yunfei Group designs and delivers custom AI agents, high-conversion websites, and quantitative systems on three core engines and a named module stack — inspectable work, formal business-entity contracting, and a 3–14 day sprint cadence.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="#open-source">Explore rise-maker-agent</a>
-            <a class="btn btn-ghost" href="#contact">Contact Us</a>
+            <a class="btn btn-primary" href="#contact">Start a Project</a>
+            <a class="btn btn-ghost" href="https://yunfeilabs.com">Visit Yunfei Labs</a>
           </div>
-          <ul class="hero-meta" aria-label="Project facts">
-            <li><span class="k">License</span> MIT</li>
-            <li><span class="k">Runtime</span> Python 3.11 / 3.12</li>
-            <li><span class="k">Tests</span> 67 unit tests</li>
-            <li><span class="k">Demo</span> offline paper exchange</li>
-          </ul>
         </div>
 
-        <aside class="terminal" aria-label="Offline dry-run command preview">
-          <div class="terminal-bar">
-            <span></span><span></span><span></span>
-            <p>rise-maker-agent · dry-run</p>
+        <figure class="hero-visual reveal" aria-label="Engineering delivery and architecture showcase">
+          <div class="showcase-board">
+            <div class="showcase-top">
+              <div>
+                <p class="showcase-kicker">Engineering delivery showcase</p>
+                <p class="showcase-title">Three engines, fifteen named modules, one handover path</p>
+              </div>
+              <span class="live-pill"><i aria-hidden="true"></i> Telemetry ready</span>
+            </div>
+
+            <div class="showcase-metrics" aria-label="Architecture inventory">
+              <div><strong>3</strong><span>Core engines</span></div>
+              <div><strong>15</strong><span>Named modules</span></div>
+              <div><strong>4</strong><span>Delivery tracks</span></div>
+            </div>
+
+            <div class="pipeline" aria-hidden="true">
+              <div class="pipe-node pipe-intake">
+                <span class="pipe-k">01 Intake</span>
+                <strong>Client brief</strong>
+                <em>Scope · constraints · IP</em>
+              </div>
+              <div class="pipe-flow"></div>
+              <div class="pipe-tracks">
+                <div class="pipe-node">
+                  <span class="pipe-k">Engine 01</span>
+                  <strong>Agent orchestration</strong>
+                  <em>Tools · gates · logs</em>
+                </div>
+                <div class="pipe-node">
+                  <span class="pipe-k">Engine 02</span>
+                  <strong>Quant execution</strong>
+                  <em>Filters · guards · fills</em>
+                </div>
+                <div class="pipe-node">
+                  <span class="pipe-k">Engine 03</span>
+                  <strong>Market telemetry</strong>
+                  <em>Feeds · alerts · boards</em>
+                </div>
+              </div>
+              <div class="pipe-flow"></div>
+              <div class="pipe-node pipe-ship">
+                <span class="pipe-k">Handover</span>
+                <strong>Contracted delivery</strong>
+                <em>Prototype · ship · support</em>
+              </div>
+            </div>
+
+            <ul class="deliverable-tags">
+              <li>ADX / VWAP / RSI filters</li>
+              <li>Equity-floor guards</li>
+              <li>Human approval gates</li>
+              <li>Webhook dispatch</li>
+            </ul>
           </div>
-          <pre class="terminal-body"><code><span class="prompt">$</span> python -m rise_maker_agent.cli --dry-run
-offline paper exchange, no network
-<span class="dim">entry_blocked  DEMO-A  RSI(14)=100.0 &gt; 75</span>
-<span class="dim">entry_placed   DEMO-A  route=post_only</span>
-<span class="dim">entry_cancelled  unfilled after 25s</span>
-<span class="dim">               cancelled, no taker chase</span>
-<span class="ok">summary  3 strategies, paper fills only</span></code></pre>
+          <figcaption>Agent, execution, and telemetry engines assembled from a named module stack.</figcaption>
+        </figure>
+      </div>
+
+    <div class="metric-strip" id="metrics" aria-label="Architecture and module inventory">
+      <div class="wrap metric-grid">
+        <article class="metric-card reveal">
+          <p class="metric-kicker">Architecture</p>
+          <p class="metric-value">3</p>
+          <p class="metric-name">Core Engines</p>
+          <p class="metric-label">Autonomous Agent Engine · Quant Execution &amp; Risk Engine · Real-Time Telemetry Engine</p>
+        </article>
+        <article class="metric-card reveal">
+          <p class="metric-kicker">Inventory</p>
+          <p class="metric-value">15</p>
+          <p class="metric-name">Named Modules</p>
+          <p class="metric-label">Reusable building blocks ready for rapid client deployment across the three engines</p>
+        </article>
+        <article class="metric-card reveal">
+          <p class="metric-kicker">Practice</p>
+          <p class="metric-value">4</p>
+          <p class="metric-name">Delivery Tracks</p>
+          <p class="metric-label">AI Automation · Web &amp; Product · Quant Tooling · Corporate Engineering</p>
+        </article>
+        <article class="metric-card reveal">
+          <p class="metric-kicker">Runtime</p>
+          <p class="metric-value metric-value-text">Full-Stack</p>
+          <p class="metric-name">Deployment</p>
+          <p class="metric-label">Static Edge / Cloud VM / API &amp; Bot Pipelines (EN &amp; 中文)</p>
+        </article>
+      </div>
+    </div>
+    </section>
+
+    <section class="section" id="engines">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Core engines</p>
+          <h2>Three engines. Named sub-modules. Inspectable outputs.</h2>
+          <p>Each client system is assembled from these engines. The breakdown below is the technical inventory, not a performance claim.</p>
+        </div>
+
+        <div class="engine-stack">
+          <article class="engine-card reveal">
+            <div class="engine-head">
+              <p class="card-index">Engine 01</p>
+              <h3>Autonomous Agent Orchestration Engine</h3>
+              <p>Agent loops that draft, call tools, and pause for review. Every high-impact step is staged, logged, and available for a human decision before it can affect a live workflow.</p>
+            </div>
+            <div class="engine-cols">
+              <div>
+                <h4>Sub-modules</h4>
+                <ul class="spec-list">
+                  <li><strong>Tool &amp; API Orchestrator</strong><span>Multi-step tool and API calls under a reviewable plan</span></li>
+                  <li><strong>Browser Workflow Runner</strong><span>Repeatable browser tasks for intake, research, and ops</span></li>
+                  <li><strong>Human Approval Gate</strong><span>High-impact steps wait for operator confirmation</span></li>
+                  <li><strong>Audit &amp; Execution Logger</strong><span>Structured events: drafted, blocked, approved, executed</span></li>
+                </ul>
+              </div>
+              <div>
+                <h4>Typical outputs</h4>
+                <ul class="output-list">
+                  <li>Ops and support bots with human handoff</li>
+                  <li>Automated research and daily intelligence digests</li>
+                  <li>Cross-platform content and CRM pipelines</li>
+                </ul>
+                <p class="engine-spec">Path: intent → plan → tool call → approval gate → execution log</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="engine-card reveal">
+            <div class="engine-head">
+              <p class="card-index">Engine 02</p>
+              <h3>Quantitative Execution &amp; Risk Engine</h3>
+              <p>Maker-first routing, deterministic risk guards, and order-scoped accounting. Signals pass through filters and guards before any order is staged. Technical execution tooling only — no asset management and no return promises.</p>
+            </div>
+            <div class="engine-cols">
+              <div>
+                <h4>Sub-modules</h4>
+                <ul class="spec-list">
+                  <li><strong>Multi-Timeframe Signal Filter</strong><span>ADX / VWAP trend filters and RSI / Bollinger anti-chase guards</span></li>
+                  <li><strong>Equity-Floor &amp; Stop-Loss Guard</strong><span>Hard equity-floor circuit breakers and per-trade stop-loss</span></li>
+                  <li><strong>Cooldown &amp; Position Sizer</strong><span>Post-loss cooldown and position-sizing controls</span></li>
+                  <li><strong>Order / Fill Reconciler</strong><span>Real-time order and fill matching by the engine’s own order IDs</span></li>
+                  <li><strong>Maker-First Order Router</strong><span>Post-only entries, requote, and cancel-instead-of-chase</span></li>
+                </ul>
+              </div>
+              <div>
+                <h4>Typical outputs</h4>
+                <ul class="output-list">
+                  <li>Dry-run execution scripts on an offline paper path</li>
+                  <li>Risk-guarded order routers with inspectable blocks</li>
+                  <li>Fill and fee reconciliation reports</li>
+                </ul>
+                <p class="engine-spec">Path: signal → filter → risk guard → router → fill reconcile</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="engine-card reveal">
+            <div class="engine-head">
+              <p class="card-index">Engine 03</p>
+              <h3>Real-Time Market &amp; On-Chain Telemetry Engine</h3>
+              <p>Pipelines that normalize market and on-chain inputs into operator views. The emphasis is freshness, provenance, and alerting — not fabricated performance numbers.</p>
+            </div>
+            <div class="engine-cols">
+              <div>
+                <h4>Sub-modules</h4>
+                <ul class="spec-list">
+                  <li><strong>Multi-Source Ingestor</strong><span>API and on-chain feeds shaped into a common event schema</span></li>
+                  <li><strong>Feed Normalizer</strong><span>Heterogeneous ticks, wallets, and protocol events aligned for monitoring</span></li>
+                  <li><strong>Anomaly &amp; Threshold Alerter</strong><span>Rule-based exceptions on price, inventory, and activity</span></li>
+                  <li><strong>Alert Dispatcher</strong><span>Telegram, Slack, email, and webhook fan-out</span></li>
+                  <li><strong>Operator Dashboard</strong><span>Interactive web consoles for state, exceptions, and audit trails</span></li>
+                </ul>
+              </div>
+              <div>
+                <h4>Typical outputs</h4>
+                <ul class="output-list">
+                  <li>Live monitoring consoles</li>
+                  <li>Wallet and protocol trackers</li>
+                  <li>Automated executive reporting</li>
+                </ul>
+                <p class="engine-spec">Path: ingest → normalize → threshold → dispatch → dashboard</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="modules">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Module matrix</p>
+          <h2>Fifteen named building blocks a project can start from.</h2>
+          <p>These are the reusable components Yunfei Group brings to a client build. A sprint usually ships a subset; a custom system combines several across engines.</p>
+        </div>
+
+        <div class="stack-specs reveal" aria-label="Stack and runtime specs">
+          <div><span>Engines</span><strong>3</strong><em>Agent · Quant · Telemetry</em></div>
+          <div><span>Modules</span><strong>15</strong><em>Named and reusable</em></div>
+          <div><span>Surfaces</span><strong>3</strong><em>Static edge · Cloud VM · API &amp; bots</em></div>
+          <div><span>Languages</span><strong>EN / 中文</strong><em>Bilingual delivery</em></div>
+        </div>
+
+        <div class="module-table reveal" role="table" aria-label="Production module matrix">
+          <div class="module-row module-head" role="row">
+            <span role="columnheader">#</span>
+            <span role="columnheader">Module</span>
+            <span role="columnheader">Engine</span>
+            <span role="columnheader">What it does</span>
+          </div>
+          <div class="module-row" role="row"><span role="cell">01</span><strong role="cell">Tool &amp; API Orchestrator</strong><span role="cell">Agent</span><span role="cell">Multi-step tool and API calls under a reviewable plan</span></div>
+          <div class="module-row" role="row"><span role="cell">02</span><strong role="cell">Browser Workflow Runner</strong><span role="cell">Agent</span><span role="cell">Repeatable browser tasks for intake, research, and ops</span></div>
+          <div class="module-row" role="row"><span role="cell">03</span><strong role="cell">Human Approval Gate</strong><span role="cell">Agent</span><span role="cell">Pauses high-impact steps for operator confirmation</span></div>
+          <div class="module-row" role="row"><span role="cell">04</span><strong role="cell">Audit &amp; Execution Logger</strong><span role="cell">Agent</span><span role="cell">Structured events for drafted, blocked, approved, executed</span></div>
+          <div class="module-row" role="row"><span role="cell">05</span><strong role="cell">Multi-Timeframe Signal Filter</strong><span role="cell">Quant</span><span role="cell">ADX / VWAP trend filters and RSI / Bollinger anti-chase guards</span></div>
+          <div class="module-row" role="row"><span role="cell">06</span><strong role="cell">Equity-Floor &amp; Stop-Loss Guard</strong><span role="cell">Quant</span><span role="cell">Hard equity-floor circuit breakers and per-trade stops</span></div>
+          <div class="module-row" role="row"><span role="cell">07</span><strong role="cell">Cooldown &amp; Position Sizer</strong><span role="cell">Quant</span><span role="cell">Post-loss cooldown and position-sizing controls</span></div>
+          <div class="module-row" role="row"><span role="cell">08</span><strong role="cell">Order / Fill Reconciler</strong><span role="cell">Quant</span><span role="cell">Matches fills to the engine’s own order IDs</span></div>
+          <div class="module-row" role="row"><span role="cell">09</span><strong role="cell">Maker-First Order Router</strong><span role="cell">Quant</span><span role="cell">Post-only entries, requote, and cancel-instead-of-chase</span></div>
+          <div class="module-row" role="row"><span role="cell">10</span><strong role="cell">Offline Dry-Run Harness</strong><span role="cell">Quant</span><span role="cell">Paper-path execution and structured telemetry before live use</span></div>
+          <div class="module-row" role="row"><span role="cell">11</span><strong role="cell">Multi-Source Ingestor</strong><span role="cell">Telemetry</span><span role="cell">API and on-chain feeds into a common event schema</span></div>
+          <div class="module-row" role="row"><span role="cell">12</span><strong role="cell">Feed Normalizer</strong><span role="cell">Telemetry</span><span role="cell">Aligns ticks, wallets, and protocol events for monitoring</span></div>
+          <div class="module-row" role="row"><span role="cell">13</span><strong role="cell">Anomaly &amp; Threshold Alerter</strong><span role="cell">Telemetry</span><span role="cell">Rule-based exceptions on price, inventory, and activity</span></div>
+          <div class="module-row" role="row"><span role="cell">14</span><strong role="cell">Alert Dispatcher</strong><span role="cell">Telemetry</span><span role="cell">Telegram, Slack, email, and webhook fan-out</span></div>
+          <div class="module-row" role="row"><span role="cell">15</span><strong role="cell">Operator Dashboard</strong><span role="cell">Telemetry</span><span role="cell">Interactive consoles for state, exceptions, and audit trails</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Services</p>
+          <h2>Four practices. One accountable delivery team.</h2>
+          <p>Each engagement is scoped as engineering work: a defined outcome, a prototype you can inspect, and a shipped system your team can operate.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card reveal">
+            <p class="card-index">01</p>
+            <h3>AI Workflows &amp; Agent Automation</h3>
+            <p>Custom agents and pipelines that take repetitive operational work off your team — with explicit rules, review points, and logs you can audit.</p>
+            <ul class="scope-badges">
+              <li><b>7–14d</b> Typical sprint</li>
+              <li><b>Client env</b> Deployment</li>
+              <li><b>Agents + logs</b> Deliverables</li>
+            </ul>
+            <ul>
+              <li>Custom AI agents for internal operations</li>
+              <li>Automated intelligence and reporting pipelines</li>
+              <li>Ops and support bots with human handoff</li>
+              <li>Internal workflow automation</li>
+            </ul>
+            <a class="text-link" href="#contact" data-inquiry="ai">Inquire about AI workflows</a>
+          </article>
+
+          <article class="service-card reveal">
+            <p class="card-index">02</p>
+            <h3>Custom Web &amp; Product Engineering</h3>
+            <p>Company sites, landing pages, and product surfaces built to convert, load quickly, and represent a serious operator in global markets.</p>
+            <ul class="scope-badges">
+              <li><b>3–10d</b> Typical sprint</li>
+              <li><b>Hosted site</b> Deployment</li>
+              <li><b>Pages + handover</b> Deliverables</li>
+            </ul>
+            <ul>
+              <li>High-conversion global and bilingual websites</li>
+              <li>Product landing pages</li>
+              <li>Interactive dashboards</li>
+              <li>Rapid SaaS MVPs</li>
+            </ul>
+            <a class="text-link" href="#contact" data-inquiry="web">Inquire about web &amp; product</a>
+          </article>
+
+          <article class="service-card reveal">
+            <p class="card-index">03</p>
+            <h3>Quantitative &amp; Fintech Tooling</h3>
+            <p>Technical engineering for market and on-chain operations: execution scripts, monitoring, and risk alerts. Tooling only — never asset management.</p>
+            <ul class="scope-badges">
+              <li><b>7–14d</b> Typical sprint</li>
+              <li><b>Scripts / boards</b> Deployment</li>
+              <li><b>Alerts + dry-run</b> Deliverables</li>
+            </ul>
+            <ul>
+              <li>Automated execution scripts</li>
+              <li>Real-time market and on-chain monitoring</li>
+              <li>Risk and alert systems</li>
+              <li>Inspectable logs and dry-run workflows</li>
+            </ul>
+            <a class="text-link" href="#contact" data-inquiry="quant">Inquire about quant tooling</a>
+          </article>
+
+          <article class="service-card reveal">
+            <p class="card-index">04</p>
+            <h3>Corporate Delivery &amp; Advisory</h3>
+            <p>A licensed company that can contract, ship, and stay on after launch. Useful when you need a counterpart, not a loose collection of freelancers.</p>
+            <ul class="scope-badges">
+              <li><b>&lt; 24h</b> Scope reply</li>
+              <li><b>Entity contract</b> Engagement</li>
+              <li><b>Brief + IP</b> Deliverables</li>
+            </ul>
+            <ul>
+              <li>Formal business-entity contracting</li>
+              <li>Fast 3–14 day sprint delivery</li>
+              <li>Ongoing maintenance and iteration</li>
+              <li>Architecture and delivery advisory</li>
+            </ul>
+            <a class="text-link" href="#contact" data-inquiry="advisory">Inquire about delivery &amp; advisory</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="models">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Engagement models</p>
+          <h2>Three ways to hire Yunfei Group.</h2>
+          <p>Pick the commercial shape that matches the work: a bounded sprint, a custom system build, or a monthly technical retainer after launch.</p>
+        </div>
+        <div class="model-grid">
+          <article class="model-card reveal">
+            <p class="card-index">01</p>
+            <h3>Fixed-Scope Sprint</h3>
+            <p class="model-metric">3–14d</p>
+            <p>A written outcome, a prototype, and a shipped slice inside one sprint window. Best for a site, landing page, agent workflow, or first dashboard.</p>
+          </article>
+          <article class="model-card reveal">
+            <p class="card-index">02</p>
+            <h3>Custom System Build</h3>
+            <p class="model-metric">Scoped</p>
+            <p>A multi-module delivery across agents, product surfaces, or monitoring tools, contracted as one engineering system with a defined handover.</p>
+          </article>
+          <article class="model-card reveal">
+            <p class="card-index">03</p>
+            <h3>Monthly Technical Retainer</h3>
+            <p class="model-metric">Ongoing</p>
+            <p>Maintenance, monitoring, and iteration after launch, so the system stays useful as the operation, content, or market surface changes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="fit">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Fit</p>
+          <h2>Built for teams that need a shipped system, not a slide deck.</h2>
+          <p>We take work where the outcome can be specified, prototyped, and handed over with documentation. Typical starting points:</p>
+        </div>
+        <div class="fit-grid">
+          <article class="fit-card reveal">
+            <h3>Operators drowning in repeat work</h3>
+            <p>Reporting, intake, support triage, and internal handoffs that should run as an agent workflow with a human review step.</p>
+          </article>
+          <article class="fit-card reveal">
+            <h3>Companies that need a serious web presence</h3>
+            <p>A global or bilingual site, a product page, or a dashboard that looks contracted and converts inbound interest into a conversation.</p>
+          </article>
+          <article class="fit-card reveal">
+            <h3>Desks that need monitoring tools</h3>
+            <p>Scripts, alerts, and dashboards around markets or on-chain activity — engineered as software, with no promise of returns.</p>
+          </article>
+          <article class="fit-card reveal">
+            <h3>Founders who need a first product</h3>
+            <p>A scoped MVP or internal tool delivered in a short sprint, with a path to maintenance after the first release.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Engagement process</p>
+          <h2>Scope. Prototype. Ship. Support.</h2>
+          <p>A short, visible path from first conversation to a system in production. You see the work before it is treated as done.</p>
+        </div>
+        <ol class="process">
+          <li class="reveal">
+            <span class="process-k">01</span>
+            <h3>Scope</h3>
+            <p>We lock the outcome, constraints, timeline, and contracting path. You get a written brief before build work starts.</p>
+          </li>
+          <li class="reveal">
+            <span class="process-k">02</span>
+            <h3>Prototype</h3>
+            <p>A working slice — agent flow, page, dashboard, or script — so you can inspect behavior instead of reviewing mockups alone.</p>
+          </li>
+          <li class="reveal">
+            <span class="process-k">03</span>
+            <h3>Ship</h3>
+            <p>Production delivery in a 3–14 day sprint window, with handover notes, access, and a clear definition of done.</p>
+          </li>
+          <li class="reveal">
+            <span class="process-k">04</span>
+            <h3>Support</h3>
+            <p>Maintenance, monitoring, and iteration after launch, so the system stays useful as your operation changes.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="labs">
+      <div class="wrap labs">
+        <div class="labs-copy reveal">
+          <p class="eyebrow">Division spotlight</p>
+          <h2>Yunfei Labs — the research and product lab of Yunfei Group.</h2>
+          <p>Yunfei Labs is where we develop autonomous agent systems, quantitative research tooling, and the test harnesses used to inspect that work offline before it is treated as operational. Client delivery stays with Yunfei Group; the lab is the technical depth behind the practice.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://yunfeilabs.com">Explore Yunfei Labs</a>
+            <a class="btn btn-ghost" href="#contact">Discuss a research-backed build</a>
+          </div>
+        </div>
+        <aside class="labs-panel reveal">
+          <p class="labs-kicker">yunfeilabs.com</p>
+          <ul>
+            <li>
+              <strong>Agent systems</strong>
+              <span>Research into workflows that draft, review, and operate technical processes with explicit rules.</span>
+            </li>
+            <li>
+              <strong>Quantitative tooling</strong>
+              <span>Execution, monitoring, and risk engines treated as inspectable software.</span>
+            </li>
+            <li>
+              <strong>Offline-first testing</strong>
+              <span>Dry-run modes, unit checks, and structured logs before anything touches a live environment.</span>
+            </li>
+          </ul>
         </aside>
       </div>
     </section>
 
-    <section class="section" id="systems">
+    <section class="section" id="contact">
       <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Systems</p>
-          <h2>Core engineering pillars</h2>
-          <p>Three layers sit between a signal and a fill: how the order is routed, how risk and accounting are enforced, and which market conditions are allowed to produce an entry.</p>
-        </div>
-        <div class="cards">
-          <article class="card">
-            <p class="card-index">01</p>
-            <h3>Maker-First Execution Routing</h3>
-            <p>Post-Only limit routing, adaptive requoting, and IOC protective exits designed to minimize taker fee drag. Unfilled maker entries are cancelled rather than chased as taker orders.</p>
-            <ul class="tags">
-              <li>Post-Only</li>
-              <li>Requote</li>
-              <li>IOC exit</li>
-            </ul>
-          </article>
-          <article class="card">
-            <p class="card-index">02</p>
-            <h3>Deterministic Risk &amp; Accounting</h3>
-            <p>Hard equity-floor circuit breakers, protected-market isolation, and order-ID-scoped fill and fee reconciliation, so PnL is attributed only to the orders the engine itself placed.</p>
-            <ul class="tags">
-              <li>Equity floor</li>
-              <li>Market isolation</li>
-              <li>Order-ID scope</li>
-            </ul>
-          </article>
-          <article class="card">
-            <p class="card-index">03</p>
-            <h3>Multi-Timeframe Signal Architecture</h3>
-            <p>Pure-Python Wilder ADX(14) plus rolling VWAP trend filters, RSI(14) plus Bollinger Bands anti-chase guards, and staged tranche management across 5-minute and 1-minute strategies.</p>
-            <ul class="tags">
-              <li>ADX + VWAP</li>
-              <li>RSI + BBANDS</li>
-              <li>Tranches</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="open-source">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Open Source</p>
-          <h2>Flagship release: rise-maker-agent</h2>
-          <p>A small, dependency-free Python library that packages the execution, filtering, risk, and accounting pieces of a multi-strategy perpetuals stack.</p>
-        </div>
-
-        <article class="showcase">
-          <div class="showcase-copy">
-            <div class="showcase-title">
-              <h3>rise-maker-agent</h3>
-              <span class="badge">MIT</span>
-            </div>
-            <p>Autonomous multi-strategy perpetuals execution engine. The CLI defaults to, and only supports, <code>--dry-run</code> on an offline paper exchange, so the demo and the test suite run without network access or credentials.</p>
-            <dl class="facts">
-              <div><dt>License</dt><dd>MIT</dd></div>
-              <div><dt>CI</dt><dd>Python 3.11 and 3.12</dd></div>
-              <div><dt>Tests</dt><dd>67 unit tests</dd></div>
-              <div><dt>Demo</dt><dd>Offline <code>--dry-run</code> simulator</dd></div>
-            </dl>
-            <a class="btn btn-ghost" href="#architecture">See the architecture</a>
-            <p class="fine">Educational and research use only. Nothing on this site is financial advice. Leveraged perpetuals can lose the full margin.</p>
-          </div>
-          <div class="terminal terminal-tall">
-            <div class="terminal-bar">
-              <span></span><span></span><span></span>
-              <p>quickstart</p>
-            </div>
-            <pre class="terminal-body"><code><span class="prompt">$</span> cd rise-maker-agent
-<span class="prompt">$</span> python3 -m venv .venv &amp;&amp; source .venv/bin/activate
-<span class="prompt">$</span> pip install -e ".[dev]"
-<span class="prompt">$</span> python -m rise_maker_agent.cli --dry-run
-<span class="prompt">$</span> pytest</code></pre>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="architecture">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Architecture</p>
-          <h2>From market data to reconciled PnL</h2>
-          <p>The open-source engine is organized as a single path: strategy signals pass through filters and risk guards before the order router, then fills are reconciled by order ID.</p>
-        </div>
-        <ol class="flow">
-          <li>
-            <span class="flow-k">01</span>
-            <h3>Signals</h3>
-            <p>Trend breakout on 5-minute candles, maker scalper on 1-minute momentum, and a three-tranche resilient maker.</p>
-          </li>
-          <li>
-            <span class="flow-k">02</span>
-            <h3>Filters</h3>
-            <p>ADX(14) and 24h VWAP block chop and misaligned trend entries. RSI(14) and Bollinger Bands block overextended chases.</p>
-          </li>
-          <li>
-            <span class="flow-k">03</span>
-            <h3>Risk guards</h3>
-            <p>Equity-floor guard, protected-market allowlist and denylist, and a collision lock so strategies do not share a market.</p>
-          </li>
-          <li>
-            <span class="flow-k">04</span>
-            <h3>Router</h3>
-            <p>Post-Only maker entries. Protective exits can fall back to IOC. Position lifecycle covers breakeven, profit lock, trailing stop, and time stop.</p>
-          </li>
-          <li>
-            <span class="flow-k">05</span>
-            <h3>Accounting</h3>
-            <p>Fill reconciler matches only the engine’s own order IDs and records PnL net of fees, with a price-based divergence check.</p>
-          </li>
-        </ol>
-
-        <div class="agents">
-          <div>
-            <p class="eyebrow">AI Agent Workflow</p>
-            <h2>Built and maintained with autonomous agents</h2>
-            <p>rise-maker-agent was built with Grok Bot and Grok Build. We use autonomous coding and operational agents as part of the engineering loop: drafting and reviewing strategy logic, keeping the unit-test suite and offline dry-run in continuous check, and inspecting market-microstructure behavior through the engine’s structured telemetry.</p>
-          </div>
-          <ul class="agent-list">
-            <li>
-              <h3>Strategy research</h3>
-              <p>Agents help implement and review indicator filters, routing rules, and position lifecycle logic against the documented behavior of the library.</p>
-            </li>
-            <li>
-              <h3>Continuous testing</h3>
-              <p>Continuous integration runs the unit tests and the offline dry-run on Python 3.11 and 3.12 for every push and pull request.</p>
-            </li>
-            <li>
-              <h3>Microstructure monitoring</h3>
-              <p>The dry-run emits one JSON telemetry event per line — blocked entries, post-only placements, cancellations, and closes — so execution behavior can be inspected without a live venue.</p>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="contact">
-      <div class="wrap contact">
-        <div>
+        <div class="section-head reveal">
           <p class="eyebrow">Contact</p>
-          <h2>Talk to Yunfei Group</h2>
-          <p>For engineering questions, the open-source release, or collaboration, write to the founder address below.</p>
+          <h2>Start a project with a pre-filled inquiry.</h2>
+          <p>Choose a category, add a short brief, and open a draft to <a href="mailto:founder@yunfeigroup.xyz">founder@yunfeigroup.xyz</a>. Or copy the address in one click.</p>
         </div>
-        <div class="contact-card">
-          <p class="contact-label">Email</p>
-          <a class="contact-mail" href="mailto:founder@yunfeigroup.xyz">founder@yunfeigroup.xyz</a>
-          <a class="btn btn-primary" href="mailto:founder@yunfeigroup.xyz">Email the founder</a>
+
+        <div class="contact-layout">
+          <form class="inquiry reveal" id="inquiry-form" novalidate>
+            <fieldset>
+              <legend>Project category</legend>
+              <div class="category-grid" role="radiogroup" aria-label="Project category">
+                <label class="category">
+                  <input type="radio" name="category" value="ai" checked>
+                  <span>AI Workflows &amp; Agent Automation</span>
+                </label>
+                <label class="category">
+                  <input type="radio" name="category" value="web">
+                  <span>Custom Web &amp; Product Engineering</span>
+                </label>
+                <label class="category">
+                  <input type="radio" name="category" value="quant">
+                  <span>Quantitative &amp; Fintech Tooling</span>
+                </label>
+                <label class="category">
+                  <input type="radio" name="category" value="advisory">
+                  <span>Corporate Delivery &amp; Advisory</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field-row">
+              <label>
+                Your name
+                <input type="text" name="name" id="inquiry-name" autocomplete="name" placeholder="Alex Chen">
+              </label>
+              <label>
+                Company
+                <input type="text" name="company" id="inquiry-company" autocomplete="organization" placeholder="Company name">
+              </label>
+            </div>
+            <label>
+              Brief
+              <textarea name="brief" id="inquiry-brief" rows="4" placeholder="What should we scope, prototype, or ship?"></textarea>
+            </label>
+
+            <div class="inquiry-preview" aria-live="polite">
+              <p class="preview-label">Draft subject</p>
+              <p class="preview-subject" id="preview-subject">Project inquiry: AI Workflows &amp; Agent Automation</p>
+            </div>
+
+            <div class="cta-row">
+              <a class="btn btn-primary" id="inquiry-mailto" href="mailto:founder@yunfeigroup.xyz?subject=Project%20inquiry%3A%20AI%20Workflows%20%26%20Agent%20Automation">Open email draft</a>
+              <button class="btn btn-ghost" type="button" id="copy-email">Copy founder email</button>
+            </div>
+            <p class="copy-status" id="copy-status" role="status"></p>
+          </form>
+
+          <aside class="contact-card reveal">
+            <p class="contact-label">Founder desk</p>
+            <a class="contact-mail" href="mailto:founder@yunfeigroup.xyz">founder@yunfeigroup.xyz</a>
+            <p>Write directly for scoping, contracting, or a first sprint. Yunfei Group replies from this address.</p>
+            <dl class="contact-facts">
+              <div>
+                <dt>Site</dt>
+                <dd>yunfeigroup.xyz</dd>
+              </div>
+              <div>
+                <dt>Lab</dt>
+                <dd><a href="https://yunfeilabs.com">yunfeilabs.com</a></dd>
+              </div>
+              <div>
+                <dt>Window</dt>
+                <dd>3–14 day sprints</dd>
+              </div>
+            </dl>
+            <p class="fine">Quantitative and fintech work is technical engineering and tooling only. Yunfei Group does not manage assets, provide investment advice, or guarantee returns.</p>
+          </aside>
         </div>
       </div>
     </section>
@@ -233,14 +579,17 @@ offline paper exchange, no network
 
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <p>© 2026 Yunfei Group. All rights reserved.</p>
+      <p>© 2026 Yunfei Group. Licensed technology &amp; engineering.</p>
       <div class="footer-links">
-        <a href="#systems">Systems</a>
-        <a href="#open-source">Open Source</a>
+        <a href="#engines">Engines</a>
+        <a href="#modules">Modules</a>
+        <a href="#services">Services</a>
         <a href="https://yunfeilabs.com">Yunfei Labs</a>
         <a href="mailto:founder@yunfeigroup.xyz">founder@yunfeigroup.xyz</a>
       </div>
     </div>
   </footer>
+
+  <script src="main.js"></script>
 </body>
 </html>
