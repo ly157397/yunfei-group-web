@@ -9,7 +9,7 @@
   --line-strong: rgba(168, 186, 204, 0.28);
   --text: #eef3f8;
   --muted: #a7b6c6;
-  --faint: #738496;
+  --faint: #8b9aab;
   --accent: #7dd3c7;
   --accent-2: #9bb8ff;
   --gold: #e4c48a;
@@ -71,7 +71,7 @@ a:hover { text-decoration: underline; }
 .skip {
   position: absolute;
   left: 12px;
-  top: -40px;
+  top: -80px;
   background: var(--text);
   color: var(--bg);
   padding: 8px 12px;
