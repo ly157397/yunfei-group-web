@@ -2,16 +2,17 @@
 
 Official website for **Yunfei Group**: [https://yunfeigroup.xyz](https://yunfeigroup.xyz).
 
-This repository is a static site intended for GitHub Pages, published from the root of the `main` branch with the custom domain `yunfeigroup.xyz` (see the `CNAME` file).
+This repository is a static site published from the root of the `main` branch with the custom domain `yunfeigroup.xyz` (see the `CNAME` file). No build step is required.
 
 ## Contents
 
 - `index.html` — site markup
 - `styles.css` — styles, no external CDN
+- `main.js` — navigation, inquiry draft, and copy-email behavior
 - `favicon.svg` — YG monogram
 - `CNAME` — custom domain
 - `robots.txt` — crawler rules
-- `.nojekyll` — serve files as-is on GitHub Pages
+- `.nojekyll` — serve files as-is
 
 ## Local preview
 
