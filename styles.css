@@ -1153,3 +1153,12 @@ h3 { font-size: 1.18rem; font-weight: 650; }
 .btn[disabled]{opacity:.6;cursor:wait}
 .field-error{display:block;min-height:1em;margin-top:4px;font-size:.82rem;color:#f08a8a}
 [aria-invalid="true"]{border-color:#f08a8a!important;outline:1px solid rgba(240,138,138,.55)}
+
+/* Promo video embed (2026-12-26) */
+.video-frame {
+  position: relative; aspect-ratio: 16 / 9; width: 100%;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; background: #000; box-shadow: var(--shadow);
+}
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-fallback { color: var(--muted); margin: 14px 0 0; font-size: 0.95rem; }
