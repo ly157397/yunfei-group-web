@@ -6,9 +6,10 @@
   var EMAIL = "founder@yunfeigroup.xyz";
   var CATEGORIES = {
     ai: "AI Workflows & Agent Automation",
-    web: "Custom Web & Product Engineering",
+    web: "Website / Landing Page",
+    seo: "SEO Audit & Fixes",
     quant: "Quantitative & Fintech Tooling",
-    advisory: "Corporate Delivery & Advisory"
+    advisory: "Custom System / Advisory"
   };
 
   var header = document.getElementById("site-header");
@@ -21,8 +22,8 @@
   var copyStatus = document.getElementById("copy-status");
 
   function selectedCategory() {
-    var checked = form ? form.querySelector('input[name="category"]:checked') : null;
-    return checked ? checked.value : "ai";
+    var select = document.getElementById("inquiry-service");
+    return select && CATEGORIES[select.value] ? select.value : "ai";
   }
 
   function fieldValue(id) {
@@ -35,18 +36,22 @@
     var label = CATEGORIES[key] || CATEGORIES.ai;
     var subject = "Project inquiry: " + label;
     var name = fieldValue("inquiry-name");
+    var email = fieldValue("inquiry-email");
     var company = fieldValue("inquiry-company");
+    var budget = fieldValue("inquiry-budget");
     var brief = fieldValue("inquiry-brief");
     var lines = [
       "Hello Yunfei Group,",
       "",
       "I would like to discuss a project.",
       "",
-      "Category: " + label
+      "Service: " + label
     ];
 
     if (name) lines.push("Name: " + name);
+    if (email) lines.push("Email: " + email);
     if (company) lines.push("Company: " + company);
+    if (budget) lines.push("Budget: " + budget);
     if (brief) {
       lines.push("");
       lines.push("Brief:");
@@ -71,9 +76,9 @@
 
   function setCategory(key) {
     if (!form || !CATEGORIES[key]) return;
-    var input = form.querySelector('input[name="category"][value="' + key + '"]');
-    if (input) {
-      input.checked = true;
+    var select = document.getElementById("inquiry-service");
+    if (select) {
+      select.value = key;
       syncInquiry();
     }
   }
@@ -154,6 +159,20 @@
     if (!header) return;
     header.classList.toggle("is-scrolled", window.scrollY > 8);
   }
+
+  function openTechForHash() {
+    var hash = window.location.hash;
+    if (hash === "#engines" || hash === "#modules" || hash === "#tech-inventory") {
+      var details = document.getElementById("tech-inventory");
+      if (details && !details.open) {
+        details.open = true;
+        var target = document.querySelector(hash);
+        if (target) target.scrollIntoView();
+      }
+    }
+  }
+  window.addEventListener("hashchange", openTechForHash);
+  openTechForHash();
 
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
