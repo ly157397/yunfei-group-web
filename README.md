@@ -7,6 +7,7 @@ This repository is a static site published from the root of the `main` branch wi
 ## Contents
 
 - `index.html` — site markup
+- `ai-workflow-automation.html` — AI workflow automation service package page (packages, pricing anchors, process, FAQ)
 - `styles.css` — styles, no external CDN
 - `main.js` — navigation, inquiry draft, and copy-email behavior
 - `favicon.svg` — YG monogram
