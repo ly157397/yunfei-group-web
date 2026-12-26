@@ -605,11 +605,13 @@
             <div class="field-row">
               <label>
                 Your name
-                <input type="text" name="name" id="inquiry-name" autocomplete="name" placeholder="Alex Chen">
+                <input type="text" name="name" id="inquiry-name" autocomplete="name" placeholder="Alex Chen" required aria-describedby="err-inquiry-name">
+                <span class="field-error" id="err-inquiry-name"></span>
               </label>
               <label>
                 Email
-                <input type="email" name="email" id="inquiry-email" autocomplete="email" placeholder="alex@company.com">
+                <input type="email" name="email" id="inquiry-email" autocomplete="email" placeholder="alex@company.com" required aria-describedby="err-inquiry-email">
+                <span class="field-error" id="err-inquiry-email"></span>
               </label>
             </div>
             <div class="field-row">
@@ -619,13 +621,14 @@
               </label>
               <label>
                 Service
-                <select name="service" id="inquiry-service">
+                <select name="service" id="inquiry-service" required aria-describedby="err-inquiry-service">
                   <option value="ai" selected>AI Workflows &amp; Agent Automation</option>
                   <option value="web">Website / Landing Page</option>
                   <option value="seo">SEO Audit &amp; Fixes</option>
                   <option value="quant">Quantitative &amp; Fintech Tooling</option>
                   <option value="advisory">Custom System / Advisory</option>
                 </select>
+                <span class="field-error" id="err-inquiry-service"></span>
               </label>
             </div>
             <label>
@@ -640,7 +643,8 @@
             </label>
             <label>
               Message
-              <textarea name="brief" id="inquiry-brief" rows="4" placeholder="What problem should we solve, and what does done look like?"></textarea>
+              <textarea name="brief" id="inquiry-brief" rows="4" minlength="10" required aria-describedby="err-inquiry-brief" placeholder="What problem should we solve, and what does done look like?"></textarea>
+              <span class="field-error" id="err-inquiry-brief"></span>
             </label>
 
             <div class="inquiry-preview" aria-live="polite">

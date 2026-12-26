@@ -106,9 +106,39 @@
   if (form) {
     form.addEventListener("change", syncInquiry);
     form.addEventListener("input", syncInquiry);
+
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    function setFieldError(id, msg) {
+      var el = document.getElementById(id);
+      var err = document.getElementById("err-" + id);
+      if (el) { if (msg) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid"); }
+      if (err) err.textContent = msg || "";
+      return !msg;
+    }
+    function validateInquiry() {
+      var checks = [
+        ["inquiry-name", fieldValue("inquiry-name") ? "" : "Please enter your name."],
+        ["inquiry-email", EMAIL_RE.test(fieldValue("inquiry-email")) ? "" : "Please enter a valid email address."],
+        ["inquiry-service", fieldValue("inquiry-service") ? "" : "Please choose a service."],
+        ["inquiry-brief", fieldValue("inquiry-brief").length >= 10 ? "" : "Please add a few details (at least 10 characters)."]
+      ];
+      var firstBad = null;
+      checks.forEach(function (c) { if (!setFieldError(c[0], c[1]) && !firstBad) firstBad = c[0]; });
+      if (firstBad) { var el = document.getElementById(firstBad); if (el) el.focus(); }
+      return !firstBad;
+    }
+    ["inquiry-name", "inquiry-email", "inquiry-service", "inquiry-brief"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("input", function () { setFieldError(id, ""); });
+    });
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       syncInquiry();
+      if (!validateInquiry()) {
+        var st = document.getElementById("form-status");
+        if (st) { st.className = "form-status is-error"; st.textContent = "Please fix the highlighted fields and try again."; }
+        return;
+      }
       var status = document.getElementById("form-status");
       var submitBtn = document.getElementById("inquiry-submit");
       var inquiry = buildInquiry();
