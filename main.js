@@ -16,7 +16,6 @@
   var toggle = document.getElementById("nav-toggle");
   var nav = document.getElementById("primary-nav");
   var form = document.getElementById("inquiry-form");
-  var mailto = document.getElementById("inquiry-mailto");
   var preview = document.getElementById("preview-subject");
   var copyBtn = document.getElementById("copy-email");
   var copyStatus = document.getElementById("copy-status");
@@ -61,17 +60,12 @@
     lines.push("");
     lines.push("Sent from yunfeigroup.xyz");
 
-    return {
-      subject: subject,
-      href: "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"))
-    };
+    return { subject: subject };
   }
 
   function syncInquiry() {
-    if (!mailto || !preview) return;
-    var inquiry = buildInquiry();
-    preview.textContent = inquiry.subject;
-    mailto.setAttribute("href", inquiry.href);
+    if (!preview) return;
+    preview.textContent = buildInquiry().subject;
   }
 
   function setCategory(key) {
@@ -167,13 +161,25 @@
         if (status) { status.className = "form-status is-ok"; status.textContent = "Inquiry sent. Scope reply within 1 business day."; }
         form.reset(); syncInquiry();
       }).catch(function () {
-        if (status) { status.className = "form-status is-error"; status.textContent = "Sending failed. Please email " + EMAIL + " directly, or use Copy founder email / Open email draft below."; }
+        if (status) { status.className = "form-status is-error"; status.textContent = "Sending failed. Please email " + EMAIL + " directly, or use the Copy founder email button below."; }
       }).finally(function () {
         if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Send inquiry"; }
       });
     });
     syncInquiry();
   }
+
+  (function applyQueryPreselect() {
+    var params = new URLSearchParams(window.location.search);
+    var service = params.get("service");
+    if (service && CATEGORIES[service]) setCategory(service);
+    var pkg = params.get("package");
+    var brief = document.getElementById("inquiry-brief");
+    if (pkg && brief && !brief.value) {
+      var labels = { pilot: "AI Workflow Pilot", pipeline: "AI Workflow Pipeline", "custom-system": "Custom Agent System" };
+      if (labels[pkg]) brief.value = "Package: " + labels[pkg] + "\nWorkflow to automate: \nTools involved: \nTimeline: ";
+    }
+  })();
 
   document.querySelectorAll("[data-inquiry]").forEach(function (link) {
     link.addEventListener("click", function () {
@@ -269,3 +275,4 @@
     });
   }
 })();
+
