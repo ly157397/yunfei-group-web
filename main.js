@@ -109,7 +109,38 @@
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       syncInquiry();
-      if (mailto) window.location.href = mailto.getAttribute("href");
+      var status = document.getElementById("form-status");
+      var submitBtn = document.getElementById("inquiry-submit");
+      var inquiry = buildInquiry();
+      var payload = {
+        name: fieldValue("inquiry-name"),
+        email: fieldValue("inquiry-email"),
+        company: fieldValue("inquiry-company"),
+        service: CATEGORIES[selectedCategory()],
+        budget: fieldValue("inquiry-budget") || "Not sure yet",
+        message: fieldValue("inquiry-brief"),
+        _subject: inquiry.subject,
+        _template: "table",
+        _captcha: "false",
+        _honey: fieldValue("inquiry-honey")
+      };
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Sending…"; }
+      if (status) { status.className = "form-status"; status.textContent = "Sending your inquiry…"; }
+      fetch("https://formsubmit.co/ajax/" + EMAIL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      }).then(function () {
+        if (status) { status.className = "form-status is-ok"; status.textContent = "Inquiry sent. Scope reply within 1 business day."; }
+        form.reset(); syncInquiry();
+      }).catch(function () {
+        if (status) { status.className = "form-status is-error"; status.textContent = "Sending failed. Please email " + EMAIL + " directly, or use Copy founder email / Open email draft below."; }
+      }).finally(function () {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Send inquiry"; }
+      });
     });
     syncInquiry();
   }

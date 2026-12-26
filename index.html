@@ -595,12 +595,12 @@
         <div class="section-head reveal">
           <p class="eyebrow">Contact</p>
           <h2>Start a project with a pre-filled inquiry.</h2>
-          <p>Tell us the service, budget range, and problem. Sending opens a pre-filled email to <a href="mailto:founder@yunfeigroup.xyz">founder@yunfeigroup.xyz</a> — or copy the address and write directly. Scope reply within 1 business day.</p>
+          <p>Tell us the service, budget range, and problem. Send it right here — no email app needed. It lands at <a href="mailto:founder@yunfeigroup.xyz">founder@yunfeigroup.xyz</a>; or copy the address and write directly. Scope reply within 1 business day.</p>
         </div>
 
         <div class="contact-layout">
-          <!-- No backend on static hosting: submit composes a prefilled mailto draft.
-               Plain address + copy button below cover in-app browsers where mailto fails silently. -->
+          <!-- Submit posts via FormSubmit AJAX (no local mail client).
+               Plain address + copy button below remain as fallback. -->
           <form class="inquiry reveal" id="inquiry-form" novalidate>
             <div class="field-row">
               <label>
@@ -654,7 +654,9 @@
               <button class="btn btn-ghost" type="button" id="copy-email">Copy founder email</button>
             </div>
             <p class="form-fallback">Prefer plain email? Write to <a href="mailto:founder@yunfeigroup.xyz">founder@yunfeigroup.xyz</a> — scope reply within 1 business day.</p>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
             <p class="copy-status" id="copy-status" role="status"></p>
+            <input type="text" name="_honey" id="inquiry-honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           </form>
 
           <aside class="contact-card reveal">

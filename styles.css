@@ -1146,3 +1146,8 @@ h3 { font-size: 1.18rem; font-weight: 650; }
   .offer-grid, .price-grid, .order-steps { grid-template-columns: 1fr; }
   .tech-details > summary { width: calc(100% - 28px); }
 }
+
+.form-status{min-height:1.4em;margin:10px 0 0;font-size:.92rem;color:var(--muted)}
+.form-status.is-ok{color:var(--ok)}
+.form-status.is-error{color:#f08a8a}
+.btn[disabled]{opacity:.6;cursor:wait}
