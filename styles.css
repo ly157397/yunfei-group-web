@@ -184,6 +184,7 @@ a:hover { text-decoration: underline; }
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
+select:focus-visible,
 textarea:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -834,41 +835,6 @@ h3 { font-size: 1.18rem; font-weight: 650; }
   margin-bottom: 12px;
   font-weight: 650;
 }
-.category-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.category {
-  display: block;
-  cursor: pointer;
-}
-.category input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-.category span {
-  display: block;
-  min-height: 100%;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 12px 14px;
-  color: var(--muted);
-  background: rgba(7, 11, 16, 0.35);
-  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
-}
-.category input:checked + span,
-.category:hover span {
-  color: var(--text);
-  border-color: rgba(125, 211, 199, 0.5);
-  background: rgba(125, 211, 199, 0.08);
-}
-.category input:focus-visible + span {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
 .field-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1041,7 +1007,6 @@ h3 { font-size: 1.18rem; font-weight: 650; }
   .fit-grid,
   .process,
   .model-grid,
-  .category-grid,
   .field-row,
   .pipe-tracks,
   .scope-badges,

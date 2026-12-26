@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Workflow Automation Sprint — Yunfei Group</title>
-  <meta name="description" content="Fixed-scope AI workflow automation for SMEs and agencies: lead and CRM pipelines, inbox and support triage, automated reporting. Human approval gates, audit logs, 7–14 day sprints, EN / 中文 delivery.">
+  <meta name="description" content="Fixed-scope AI workflow automation for SMEs and agencies: lead/CRM pipelines, inbox triage, automated reporting. Human approval gates and audit logs.">
   <meta name="theme-color" content="#070b10">
   <link rel="canonical" href="https://yunfeigroup.xyz/ai-workflow-automation.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yunfei Group">
   <meta property="og:title" content="AI Workflow Automation Sprint — Yunfei Group">
-  <meta property="og:description" content="One repetitive workflow, automated end to end in a 7–14 day sprint — with human approval gates and audit logs your team can inspect.">
+  <meta property="og:description" content="One repetitive workflow, automated end to end in a 7–14 business-day sprint — with human approval gates and audit logs your team can inspect.">
   <meta property="og:url" content="https://yunfeigroup.xyz/ai-workflow-automation.html">
   <meta property="og:image" content="https://yunfeigroup.xyz/og.png">
   <meta property="og:image:width" content="1200">
@@ -21,7 +21,35 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://yunfeigroup.xyz/og.png">
   <meta name="twitter:title" content="AI Workflow Automation Sprint — Yunfei Group">
-  <meta name="twitter:description" content="Fixed-scope AI workflow automation with human approval gates and audit logs. 7–14 day sprints, EN / 中文.">
+  <meta name="twitter:description" content="Fixed-scope AI workflow automation with human approval gates and audit logs. 7–14 business-day sprints, EN / 中文.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "AI Workflow Automation Sprint",
+        "url": "https://yunfeigroup.xyz/ai-workflow-automation.html",
+        "provider": { "@type": "Organization", "name": "Yunfei Group", "url": "https://yunfeigroup.xyz/", "email": "founder@yunfeigroup.xyz" },
+        "description": "Fixed-scope AI workflow automation for SMEs and agencies: lead and CRM pipelines, inbox and support triage, automated reporting, with human approval gates and audit logs.",
+        "offers": [
+          { "@type": "Offer", "name": "AI Workflow Pilot", "priceCurrency": "USD", "price": "990", "description": "Single-workflow pilot, 7 business days, starting price confirmed after scoping." },
+          { "@type": "Offer", "name": "AI Workflow Pipeline", "priceCurrency": "USD", "price": "2900", "description": "Multi-step pipeline, 10-14 business days, starting price confirmed after scoping." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Which tools do you integrate?", "acceptedAnswer": { "@type": "Answer", "text": "CRMs, inboxes, spreadsheets, chat tools, and internal APIs — via native integrations, webhooks, or a small custom service when a no-code node cannot express the logic." } },
+          { "@type": "Question", "name": "Do you work in Chinese and English?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Scoping, delivery, and documentation in EN / 中文, including bilingual customer-facing drafts where the workflow needs them." } },
+          { "@type": "Question", "name": "What do you need from us to start?", "acceptedAnswer": { "@type": "Answer", "text": "One workflow described in plain words, access to the relevant tools (test accounts are fine), and one person who can approve drafts during the pilot." } },
+          { "@type": "Question", "name": "What if the pilot does not pay off?", "acceptedAnswer": { "@type": "Answer", "text": "Then we stop at the pilot. You keep the deployed workflow, the logs, and the handover notes; there is no obligation to continue into a retainer." } }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -30,7 +58,7 @@
 
   <header class="site-header" id="site-header">
     <div class="wrap nav">
-      <a class="brand" href="index.html" aria-label="Yunfei Group home">
+      <a class="brand" href="/" aria-label="Yunfei Group home">
         <img src="favicon.svg" width="32" height="32" alt="">
         <span>Yunfei Group</span>
       </a>
@@ -41,10 +69,10 @@
       </button>
 
       <nav class="nav-links" id="primary-nav" aria-label="Primary">
-        <a href="index.html#engines">Engines</a>
-        <a href="index.html#modules">Modules</a>
-        <a href="index.html#services">Services</a>
-        <a href="https://yunfeilabs.com">Yunfei Labs</a>
+        <a href="/#engines">Engines</a>
+        <a href="/#modules">Modules</a>
+        <a href="/#services">Services</a>
+        <a href="https://yunfeilabs.com" target="_blank" rel="noopener">Yunfei Labs</a>
         <a href="#packages">Packages</a>
         <a class="btn btn-primary btn-sm nav-cta" href="#contact">Start a Project</a>
       </nav>
@@ -58,16 +86,16 @@
         <div class="hero-copy reveal">
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Service package · AI Workflows &amp; Agent Automation</p>
           <h1>One repetitive workflow, automated end to end — with a human still in control.</h1>
-          <p class="lede">For SMEs and agencies drowning in lead follow-up, inbox triage, and manual reporting. We ship a working pipeline in a 7–14 day sprint: explicit rules, human approval gates on anything that leaves your company, and an audit log for every action the agent takes.</p>
+          <p class="lede">For SMEs and agencies drowning in lead follow-up, inbox triage, and manual reporting. We ship a working pipeline in a 7–14 business-day sprint: explicit rules, human approval gates on anything that leaves your company, and an audit log for every action the agent takes.</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="#contact">Book a scoping call</a>
             <a class="btn btn-ghost" href="#packages">See packages &amp; pricing</a>
           </div>
           <ul class="scope-badges">
-            <li><b>7–14d</b> Sprint delivery</li>
+            <li><b>7–14</b> Business-day sprint</li>
             <li><b>From $990</b> Fixed-scope pilot</li>
             <li><b>EN / 中文</b> Bilingual delivery</li>
-            <li><b>Entity contract</b> Formal invoicing</li>
+            <li><b>Written scope</b> Formal invoicing</li>
           </ul>
         </div>
       </div>
@@ -136,14 +164,14 @@
             <p>Prove value on one bounded workflow before committing to a system.</p>
             <ul class="scope-badges">
               <li><b>From $990</b> Fixed scope</li>
-              <li><b>7 days</b> Typical sprint</li>
+              <li><b>7 business days</b> Typical sprint</li>
             </ul>
             <ul>
               <li>One pipeline (lead, inbox, or reporting)</li>
               <li>Up to 2 tool integrations (e.g. CRM + email)</li>
               <li>Human approval gate + audit log</li>
               <li>Deployed in your environment, handover notes</li>
-              <li>14 days of post-launch fixes</li>
+              <li>14 days of post-launch bug fixes within the delivered scope</li>
             </ul>
             <a class="text-link" href="/?service=ai&package=pilot#contact">Inquire about the pilot</a>
           </article>
@@ -154,14 +182,14 @@
             <p>A full business pipeline across several tools, with scoring, routing, and reporting.</p>
             <ul class="scope-badges">
               <li><b>From $2,900</b> Fixed scope</li>
-              <li><b>10–14 days</b> Typical sprint</li>
+              <li><b>10–14 business days</b> Typical sprint</li>
             </ul>
             <ul>
               <li>One end-to-end pipeline, up to 5 integrations</li>
               <li>Scoring / routing rules with stated reasons</li>
               <li>Approval gates, escalation, and alerting</li>
               <li>Operator view: run history and exceptions</li>
-              <li>Team walkthrough + 30 days of fixes</li>
+              <li>Team walkthrough + 30 days of bug fixes within the delivered scope</li>
             </ul>
             <a class="text-link" href="/?service=ai&package=pipeline#contact">Inquire about the pipeline</a>
           </article>
@@ -169,7 +197,7 @@
           <article class="service-card reveal">
             <p class="card-index">System</p>
             <h3>Custom agent system</h3>
-            <p>Multiple agents and pipelines as one contracted engineering system, then maintained monthly.</p>
+            <p>Multiple agents and pipelines as one accountable engineering system, then maintained monthly.</p>
             <ul class="scope-badges">
               <li><b>Scoped quote</b> After discovery</li>
               <li><b>Retainer</b> Optional monthly</li>
@@ -179,7 +207,7 @@
               <li>Evaluation checks before anything goes live</li>
               <li>Monitoring, cost controls, and audit trails</li>
               <li>Monthly iteration and support retainer</li>
-              <li>Formal entity contracting and IP terms</li>
+              <li>Written agreement and IP terms</li>
             </ul>
             <a class="text-link" href="/?service=advisory&package=custom-system#contact">Inquire about a system build</a>
           </article>
@@ -225,7 +253,7 @@
         <div class="section-head reveal">
           <p class="eyebrow">Guardrails</p>
           <h2>Built to be inspected, not to be trusted blindly.</h2>
-          <p>This package runs on the same module stack as our lab work at <a href="https://yunfeilabs.com">Yunfei Labs</a>: planner/actor separation, review gates, and structured telemetry.</p>
+          <p>This package runs on the same module stack as our lab work at <a href="https://yunfeilabs.com" target="_blank" rel="noopener">Yunfei Labs</a>: planner/actor separation, review gates, and structured telemetry.</p>
         </div>
 
         <div class="fit-grid">
@@ -286,7 +314,7 @@
         </div>
         <div class="cta-row reveal">
           <a class="btn btn-primary" href="/?service=ai#contact">Start an inquiry</a>
-          <a class="btn btn-ghost" href="index.html#services">All services</a>
+          <a class="btn btn-ghost" href="/#services">All services</a>
         </div>
       </div>
     </section>
@@ -294,12 +322,12 @@
 
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <p>© 2026 Yunfei Group. Licensed technology &amp; engineering.</p>
+      <p>© 2026 Yunfei Group. Fixed-scope engineering partner.</p>
       <div class="footer-links">
-        <a href="index.html#engines">Engines</a>
-        <a href="index.html#modules">Modules</a>
-        <a href="index.html#services">Services</a>
-        <a href="https://yunfeilabs.com">Yunfei Labs</a>
+        <a href="/#engines">Engines</a>
+        <a href="/#modules">Modules</a>
+        <a href="/#services">Services</a>
+        <a href="https://yunfeilabs.com" target="_blank" rel="noopener">Yunfei Labs</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
         <span class="email-text">founder@yunfeigroup.xyz</span>

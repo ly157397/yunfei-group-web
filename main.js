@@ -20,9 +20,19 @@
   var copyBtn = document.getElementById("copy-email");
   var copyStatus = document.getElementById("copy-status");
 
+  var PACKAGES = {
+    pilot: { service: "ai", budget: "$500–$1,000", brief: "Package: AI Workflow Pilot (from $990)\nWorkflow to automate: \nTools involved: \nTimeline: " },
+    pipeline: { service: "ai", budget: "$1,000–$3,000", brief: "Package: AI Workflow Pipeline (from $2,900)\nWorkflow to automate: \nTools involved: \nTimeline: " },
+    "custom-system": { service: "advisory", budget: "", brief: "Package: Custom Agent System (scoped quote)\nSystem to build: \nTools involved: \nTimeline: " },
+    landing: { service: "web", budget: "Under $500", brief: "Package: Landing Page Sprint (from $490)\nOffer / product: \nAudience: \nTimeline: " },
+    website: { service: "web", budget: "$500–$1,000", brief: "Package: Website + SEO Basics (from $790)\nCompany / site: \nPages needed: \nTimeline: " },
+    seo: { service: "seo", budget: "Under $500", brief: "Package: SEO Audit & Fixes (from $290)\nSite URL: \nMain concern (indexing / rankings / share cards): \nTimeline: " }
+  };
+  var KNOWN_BRIEFS = Object.keys(PACKAGES).map(function (k) { return PACKAGES[k].brief; });
+
   function selectedCategory() {
     var select = document.getElementById("inquiry-service");
-    return select && CATEGORIES[select.value] ? select.value : "ai";
+    return select && CATEGORIES[select.value] ? select.value : "";
   }
 
   function fieldValue(id) {
@@ -30,51 +40,39 @@
     return el ? el.value.trim() : "";
   }
 
-  function buildInquiry() {
-    var key = selectedCategory();
-    var label = CATEGORIES[key] || CATEGORIES.ai;
-    var subject = "Project inquiry: " + label;
-    var name = fieldValue("inquiry-name");
-    var email = fieldValue("inquiry-email");
-    var company = fieldValue("inquiry-company");
-    var budget = fieldValue("inquiry-budget");
-    var brief = fieldValue("inquiry-brief");
-    var lines = [
-      "Hello Yunfei Group,",
-      "",
-      "I would like to discuss a project.",
-      "",
-      "Service: " + label
-    ];
-
-    if (name) lines.push("Name: " + name);
-    if (email) lines.push("Email: " + email);
-    if (company) lines.push("Company: " + company);
-    if (budget) lines.push("Budget: " + budget);
-    if (brief) {
-      lines.push("");
-      lines.push("Brief:");
-      lines.push(brief);
-    }
-
-    lines.push("");
-    lines.push("Sent from yunfeigroup.xyz");
-
-    return { subject: subject };
+  function inquirySubject() {
+    var label = CATEGORIES[selectedCategory()];
+    return label ? "Project inquiry: " + label : "Project inquiry";
   }
 
   function syncInquiry() {
     if (!preview) return;
-    preview.textContent = buildInquiry().subject;
+    preview.textContent = inquirySubject();
   }
 
   function setCategory(key) {
-    if (!form || !CATEGORIES[key]) return;
+    if (!CATEGORIES[key]) return;
     var select = document.getElementById("inquiry-service");
     if (select) {
       select.value = key;
       syncInquiry();
     }
+  }
+
+  function applyPackage(key) {
+    var pkg = PACKAGES[key];
+    if (!pkg) return;
+    setCategory(pkg.service);
+    var budget = document.getElementById("inquiry-budget");
+    if (budget) budget.value = pkg.budget;
+    var brief = document.getElementById("inquiry-brief");
+    // Replace the brief only when it is empty or still an untouched package
+    // template, so switching packages never leaves a stale template behind
+    // and never clobbers text the visitor typed themselves.
+    if (brief && (!brief.value.trim() || KNOWN_BRIEFS.indexOf(brief.value) !== -1)) {
+      brief.value = pkg.brief;
+    }
+    syncInquiry();
   }
 
   function closeNav() {
@@ -135,34 +133,40 @@
       }
       var status = document.getElementById("form-status");
       var submitBtn = document.getElementById("inquiry-submit");
-      var inquiry = buildInquiry();
       var payload = {
         name: fieldValue("inquiry-name"),
         email: fieldValue("inquiry-email"),
         company: fieldValue("inquiry-company"),
-        service: CATEGORIES[selectedCategory()],
+        service: CATEGORIES[selectedCategory()] || "General inquiry",
         budget: fieldValue("inquiry-budget") || "Not sure yet",
         message: fieldValue("inquiry-brief"),
-        _subject: inquiry.subject,
+        _subject: inquirySubject(),
         _template: "table",
         _captcha: "false",
         _honey: fieldValue("inquiry-honey")
       };
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Sending…"; }
       if (status) { status.className = "form-status"; status.textContent = "Sending your inquiry…"; }
+      var controller = ("AbortController" in window) ? new AbortController() : null;
+      var timeoutId = controller ? window.setTimeout(function () { controller.abort(); }, 15000) : null;
       fetch("https://formsubmit.co/ajax/" + EMAIL, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: controller ? controller.signal : undefined
       }).then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       }).then(function () {
         if (status) { status.className = "form-status is-ok"; status.textContent = "Inquiry sent. Scope reply within 1 business day."; }
-        form.reset(); syncInquiry();
+        var keepService = selectedCategory();
+        form.reset();
+        if (keepService) setCategory(keepService);
+        syncInquiry();
       }).catch(function () {
         if (status) { status.className = "form-status is-error"; status.textContent = "Sending failed. Please email " + EMAIL + " directly, or use the Copy founder email button below."; }
       }).finally(function () {
+        if (timeoutId) window.clearTimeout(timeoutId);
         if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Send inquiry"; }
       });
     });
@@ -174,16 +178,14 @@
     var service = params.get("service");
     if (service && CATEGORIES[service]) setCategory(service);
     var pkg = params.get("package");
-    var brief = document.getElementById("inquiry-brief");
-    if (pkg && brief && !brief.value) {
-      var labels = { pilot: "AI Workflow Pilot", pipeline: "AI Workflow Pipeline", "custom-system": "Custom Agent System" };
-      if (labels[pkg]) brief.value = "Package: " + labels[pkg] + "\nWorkflow to automate: \nTools involved: \nTimeline: ";
-    }
+    if (pkg) applyPackage(pkg);
   })();
 
   document.querySelectorAll("[data-inquiry]").forEach(function (link) {
     link.addEventListener("click", function () {
-      setCategory(link.getAttribute("data-inquiry"));
+      var pkg = link.getAttribute("data-package");
+      if (pkg && PACKAGES[pkg]) applyPackage(pkg);
+      else setCategory(link.getAttribute("data-inquiry"));
     });
   });
 
@@ -211,12 +213,10 @@
         area.style.left = "-9999px";
         document.body.appendChild(area);
         area.select();
-        try {
-          document.execCommand("copy");
-          done();
-        } catch (err) {
-          if (copyStatus) copyStatus.textContent = EMAIL;
-        }
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+        if (ok) done();
+        else if (copyStatus) copyStatus.textContent = EMAIL;
         document.body.removeChild(area);
       }
     });

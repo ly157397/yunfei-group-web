@@ -6,10 +6,12 @@ This repository is a static site published from the root of the `main` branch wi
 
 ## Contents
 
-- `index.html` — site markup
+- `index.html` — homepage: offers & pricing, services, inquiry form
+- `404.html` — branded not-found page (noindex)
 - `ai-workflow-automation.html` — AI workflow automation service package page (packages, pricing anchors, process, FAQ)
 - `styles.css` — styles, no external CDN
-- `main.js` — navigation, inquiry draft, and copy-email behavior
+- `main.js` — navigation, inquiry form validation + FormSubmit submission, package prefill, copy-email
+- `privacy.html` / `terms.html` — privacy policy and terms of service
 - `favicon.svg` — YG monogram
 - `CNAME` — custom domain
 - `robots.txt` — crawler rules
