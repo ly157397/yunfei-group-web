@@ -121,7 +121,7 @@
     }
     ["inquiry-name", "inquiry-email", "inquiry-service", "inquiry-brief"].forEach(function (id) {
       var el = document.getElementById(id);
-      if (el) el.addEventListener("input", function () { setFieldError(id, ""); });
+      if (el) { el.addEventListener("input", function () { setFieldError(id, ""); }); if (id === "inquiry-service") el.addEventListener("change", function () { setFieldError(id, ""); }); }
     });
     form.addEventListener("submit", function (event) {
       event.preventDefault();
@@ -157,8 +157,11 @@
       }).then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
-      }).then(function () {
-        if (status) { status.className = "form-status is-ok"; status.textContent = "Inquiry sent. Scope reply within 1 business day."; }
+      }).then(function (data) {
+        if (!(data && (data.success === true || data.success === "true"))) throw new Error("FormSubmit rejected");
+        var sentService = payload.service;
+        var sentEmail = payload.email;
+        if (status) { status.className = "form-status is-ok"; status.textContent = "Inquiry sent. Scope reply within 1 business day. Confirmation: " + sentService + " — we will reply to " + sentEmail + "."; }
         var keepService = selectedCategory();
         form.reset();
         if (keepService) setCategory(keepService);
